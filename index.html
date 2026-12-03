@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090711">
+<title>JUNGOIST PRESET FINDER</title>
+<style>
+:root{color-scheme:dark;--bg:#090711;--panel:#141020;--line:#302344;--purple:#9b6cff;--muted:#a69bb8;--white:#f8f5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#35205a 0,transparent 48%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.wrap{width:min(760px,100%);margin:auto;padding:34px 18px 56px}.brand{text-align:center;margin:14px 0 30px}.logo{font-weight:950;letter-spacing:.14em;font-size:clamp(28px,7vw,43px);line-height:1.1;background:linear-gradient(90deg,#fff,#b99aff);color:transparent;background-clip:text}.sub{letter-spacing:.24em;color:#bca7e8;font-size:11px;font-weight:800;margin-top:8px}.tag{display:inline-block;margin-top:15px;border:1px solid #62458d;color:#d7c4ff;border-radius:999px;padding:5px 11px;font-size:11px}
+.card{background:linear-gradient(145deg,#191327,#100d19);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 60px #0005;margin-bottom:15px}.eyebrow{font-size:11px;letter-spacing:.16em;color:#bda5ed;font-weight:800}.heading{font-size:20px;font-weight:850;margin:5px 0 6px}.desc{color:var(--muted);font-size:13px;margin:0 0 17px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}input{width:100%;background:#0c0912;border:1px solid #423257;border-radius:12px;padding:15px;color:white;font-size:14px;outline:none}input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b6cff22}
+button{border:0;border-radius:12px;padding:13px 16px;font-weight:850;font-size:14px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.primary{width:100%;margin-top:12px;color:#130d20;background:linear-gradient(100deg,#c3a5ff,#8d5bff)}.secondary{background:#2a2038;color:#e7dcff;border:1px solid #4b3865}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.status{display:none;margin-top:14px;border-radius:12px;padding:12px;background:#211932;color:#d9c9f5;font-size:13px}.status.show{display:block}.status.error{background:#321a25;color:#ffc4d2}.results{display:none}.results.show{display:block}.result-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.count{color:#c6aaff;font-size:12px}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #49385d;border-radius:13px;font-size:13px}.item{padding:13px 0;border-top:1px solid #30243d;overflow-wrap:anywhere}.item:first-of-type{border-top:0}.source{font-size:10px;color:#b99aff;text-transform:uppercase;letter-spacing:.12em;font-weight:800}.link{font-size:13px;margin:5px 0 9px;color:#eee5ff;overflow-wrap:anywhere}.mini{padding:7px 10px;font-size:11px}.note{color:#9488a5;font-size:11px;margin:14px 2px 0}.footer{text-align:center;color:#756b83;font-size:11px;margin-top:24px}
+@media(min-width:600px){.card{padding:24px}.wrap{padding-top:48px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="brand">
+    <div class="logo">JUNGOIST</div>
+    <div class="sub">PRESET FINDER</div>
+    <div class="tag">TIKTOK PRESET SEARCH ENGINE</div>
+  </header>
+
+  <section class="card">
+    <div class="eyebrow">SEARCH ENGINE</div>
+    <div class="heading">Temukan preset dari video TikTok</div>
+    <p class="desc">Tempel tautan video. Sistem akan memeriksa caption dan komentar yang bisa diakses, lalu menyaring tautan preset.</p>
+    <form id="searchForm">
+      <label for="tiktokUrl">Link video TikTok</label>
+      <input id="tiktokUrl" type="url" placeholder="https://www.tiktok.com/@user/video/..." required>
+      <button class="primary" id="searchBtn" type="submit">⌕ &nbsp; CARI PRESET</button>
+    </form>
+    <div class="status" id="status" role="status"></div>
+    <p class="note">Catatan: pencarian komentar otomatis memerlukan backend/API yang memiliki akses ke data TikTok. Halaman ini belum terhubung ke layanan tersebut.</p>
+  </section>
+
+  <section class="card results" id="results">
+    <div class="result-head">
+      <div><div class="eyebrow">SEARCH RESULTS</div><div class="heading">Link preset ditemukan</div></div>
+      <span class="count" id="count">0 link</span>
+    </div>
+    <div id="resultList" class="empty">Belum ada hasil.</div>
+    <button class="secondary" id="copyAll" style="width:100%;margin-top:14px" disabled>Salin semua link</button>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">CARA KERJA</div>
+    <div style="font-weight:750;margin:7px 0">01 — Tempel link TikTok</div>
+    <p class="desc">Masukkan URL video yang ingin dicari preset-nya.</p>
+    <div style="font-weight:750;margin:7px 0">02 — Periksa caption & komentar</div>
+    <p class="desc">Backend mengambil data yang diizinkan dan memeriksa komentar yang tersedia.</p>
+    <div style="font-weight:750;margin:7px 0">03 — Salin hasil</div>
+    <p class="desc" style="margin-bottom:0">Link duplikat disaring dan hasil ditampilkan agar mudah disalin.</p>
+  </section>
+  <div class="footer">JUNGOIST PRESET FINDER · 2026</div>
+</main>
+<script>
+const form=document.getElementById('searchForm');
+const input=document.getElementById('tiktokUrl');
+const btn=document.getElementById('searchBtn');
+const statusBox=document.getElementById('status');
+const results=document.getElementById('results');
+const list=document.getElementById('resultList');
+const count=document.getElementById('count');
+const copyAll=document.getElementById('copyAll');
+let foundLinks=[];
+function showStatus(message,error=false){statusBox.textContent=message;statusBox.className='status show'+(error?' error':'')}
+function isTikTokUrl(value){try{const u=new URL(value);return /(^|\.)tiktok\.com$/i.test(u.hostname)}catch{return false}}
+function render(items){
+  foundLinks=items;results.classList.add('show');count.textContent=items.length+' link';
+  copyAll.disabled=!items.length;
+  if(!items.length){list.className='empty';list.textContent='Belum ada link preset yang ditemukan.';return}
+  list.className='';
+  list.replaceChildren();
+  items.forEach((item)=>{
+    const wrap=document.createElement('div');wrap.className='item';
+    const source=document.createElement('div');source.className='source';source.textContent=item.source||'Sumber tidak diketahui';
+    const url=document.createElement('div');url.className='link';url.textContent=item.url;
+    const copy=document.createElement('button');copy.className='secondary mini';copy.textContent='Salin link';
+    copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(item.url);copy.textContent='Tersalin'}catch{copy.textContent='Gagal menyalin'}});
+    wrap.append(source,url,copy);list.append(wrap);
+  });
+}
+form.addEventListener('submit',async(e)=>{
+  e.preventDefault();const url=input.value.trim();
+  if(!isTikTokUrl(url)){showStatus('Masukkan URL TikTok yang valid.',true);return}
+  btn.disabled=true;btn.textContent='MENCARI...';results.classList.remove('show');
+  showStatus('Menyiapkan pencarian...');
+  try{
+    const response=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
+    if(!response.ok)throw new Error(response.status===404?'Backend pencarian belum dipasang.':'Layanan pencarian sedang bermasalah.');
+    const data=await response.json();
+    const items=Array.isArray(data.results)?data.results:[];
+    render(items);
+    showStatus(data.message||`Selesai. ${items.length} link ditemukan.`);
+  }catch(err){
+    showStatus(err.message==='Failed to fetch'?'Backend belum terhubung. Tampilan website siap, tetapi fitur membaca caption dan komentar perlu server/API.':err.message,true);
+  }finally{btn.disabled=false;btn.textContent='⌕  CARI PRESET'}
+});
+copyAll.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(foundLinks.map(x=>x.url).join('\n'));copyAll.textContent='Semua link tersalin';setTimeout(()=>copyAll.textContent='Salin semua link',1600)}
+  catch{showStatus('Browser tidak mengizinkan penyalinan otomatis.',true)}
+});
+</script>
+</body>
+</html>
